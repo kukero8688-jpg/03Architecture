@@ -1,0 +1,2016 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="序境空間設計｜建築、室內與景觀設計概念網站。"
+    />
+    <title>序境 SEQUENCE | Architecture &amp; Spatial Design</title>
+    <link href="CSS/bootstrap.min.css" rel="stylesheet" />
+    <link href="CSS/all.min.css" rel="stylesheet" />
+    <link href="CSS/myall.css" rel="stylesheet" />
+    <link href="CSS/animate.min.css" rel="stylesheet" />
+    <style>
+      /* 建築網站主題：置於原 CSS 引入之後，限定於 body.arch，避免改動既有檔案。 */
+      :root {
+        --ink: #242621;
+        --paper: #f6f4ef;
+        --stone: #e8e4db;
+        --accent: #786448;
+        --muted: #595c55;
+        --line: #d4d0c6;
+        --white: #fff;
+        --nav-h: 76px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 90px;
+      }
+      body.arch {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: Arial, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+        line-height: 1.75;
+        overflow-x: hidden;
+      }
+      .arch section {
+        scroll-margin-top: 12px;
+      }
+      .arch a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .arch img {
+        display: block;
+        width: 100%;
+        object-fit: cover;
+      }
+      .arch button,
+      .arch a,
+      .arch input,
+      .arch select,
+      .arch textarea {
+        outline-offset: 5px;
+      }
+      .arch :focus-visible {
+        outline: 2px solid #a5834f !important;
+      }
+      .arch h1,
+      .arch h2,
+      .arch h3 {
+        font-weight: 500;
+        line-height: 1.28;
+        letter-spacing: 0.025em;
+        margin: 0 0 18px;
+      }
+      .arch h2 {
+        font-size: clamp(30px, 4.4vw, 56px);
+      }
+      .arch p {
+        margin: 0 0 16px;
+      }
+      .arch .container {
+        max-width: 1320px;
+      }
+      .arch .pad {
+        padding: clamp(64px, 9vw, 132px) 0;
+      }
+      .arch .kicker {
+        font-size: 11px;
+        letter-spacing: 0.23em;
+        text-transform: uppercase;
+        font-weight: 700;
+        color: var(--accent);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 0 0 22px;
+      }
+      .arch .kicker:before {
+        content: "";
+        width: 30px;
+        height: 1px;
+        background: currentColor;
+      }
+      .arch .lead-copy {
+        color: var(--muted);
+        max-width: 650px;
+        font-size: 16px;
+        line-height: 1.95;
+      }
+      .arch .action {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 24px;
+        background: var(--ink);
+        color: white;
+        border: 1px solid var(--ink);
+        padding: 14px 23px;
+        min-height: 48px;
+        border-radius: 0;
+        font-size: 14px;
+        transition:
+          background 0.25s,
+          color 0.25s;
+      }
+      .arch .action:hover {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: white;
+      }
+      .arch .action.light {
+        background: #f6f4ef;
+        color: var(--ink);
+        border-color: #f6f4ef;
+      }
+      .arch .action.ghost {
+        background: transparent;
+        color: inherit;
+        border-color: currentColor;
+      }
+      .arch .action.ghost:hover {
+        background: var(--stone);
+        color: var(--ink);
+      }
+      .arch #s01 {
+        background: #292b26;
+        color: #e4e0d7;
+        font-size: 10px;
+        letter-spacing: 0.15em;
+        padding: 8px 0;
+      }
+      .arch #s01 a {
+        margin-left: 15px;
+      }
+      .arch #s02 {
+        position: sticky;
+        top: 0;
+        z-index: 1020;
+        background: var(--paper);
+        border-bottom: 1px solid var(--line);
+      }
+      .arch #s02 .navbar {
+        min-height: 76px;
+        background: var(--paper);
+        padding: 10px 0;
+      }
+      .arch .navbar-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: var(--ink);
+        margin-right: 24px;
+      }
+      .arch #s02 .navbar-brand {
+        color: var(--accent);
+      }
+      .arch .mark {
+        width: 40px;
+        height: 40px;
+        display: grid;
+        place-items: center;
+        border: 1px solid currentColor;
+        font-family: Georgia, serif;
+        font-size: 26px;
+        line-height: 1;
+      }
+      .arch .brand-word {
+        font-size: 17px;
+        letter-spacing: 0.13em;
+        line-height: 1.2;
+      }
+      .arch .brand-word small {
+        display: block;
+        font-size: 9px;
+        letter-spacing: 0.19em;
+        margin-top: 5px;
+      }
+      .arch #s02 .nav-link {
+        color: var(--muted);
+        font-size: 13px;
+        padding: 11px 9px;
+        white-space: nowrap;
+      }
+      .arch #s02 .nav-link:hover,
+      .arch #s02 .nav-link.active {
+        color: var(--ink);
+        text-decoration: underline;
+        text-underline-offset: 6px;
+      }
+      .arch .navbar-toggler {
+        border: 1px solid var(--line);
+      }
+      .arch #s03 {
+        position: relative;
+        background: #333831;
+        color: white;
+      }
+      .arch #s03 .carousel-item {
+        height: min(850px, 82vh);
+        min-height: 540px;
+        background-size: cover;
+        background-position: center;
+        position: relative;
+      }
+      .arch #s03 .carousel-item:after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(
+            90deg,
+            rgba(15, 18, 15, 0.76),
+            rgba(15, 18, 15, 0.22) 72%
+          ),
+          linear-gradient(0deg, rgba(0, 0, 0, 0.27), transparent 45%);
+        pointer-events: none;
+      }
+      .arch .hero-video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        pointer-events: none;
+      }
+      .arch #s03 .carousel-caption {
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        text-align: left;
+        padding: 0;
+        z-index: 2;
+        color: #fff;
+      }
+      .arch .hero-inner {
+        width: 100%;
+        max-width: 1320px;
+        margin: auto;
+        padding: 56px 70px 80px;
+      }
+      .arch .hero-title {
+        font-size: clamp(43px, 7.6vw, 105px);
+        letter-spacing: -0.045em;
+        font-family: Georgia, "Noto Serif TC", serif;
+        line-height: 1.06;
+        max-width: 900px;
+      }
+      .arch .hero-title span {
+        display: block;
+        font-family: Arial, "Microsoft JhengHei", sans-serif;
+        font-size: clamp(24px, 3.5vw, 49px);
+        letter-spacing: 0.05em;
+        margin-top: 24px;
+      }
+      .arch .hero-desc {
+        max-width: 450px;
+        font-size: 15px;
+        color: #f3f0e9;
+      }
+      .arch #s03 .kicker {
+        color: #e9d7b6;
+      }
+      .arch #s03 .carousel-indicators {
+        margin-bottom: 24px;
+        left: auto;
+        right: 9%;
+        margin-right: 0;
+        gap: 6px;
+      }
+      .arch #s03 .carousel-indicators button {
+        width: 30px;
+        height: 3px;
+      }
+      .arch #s03 .carousel-control-prev,
+      .arch #s03 .carousel-control-next {
+        width: 5%;
+        z-index: 3;
+      }
+      .arch .video-toggle {
+        position: absolute;
+        z-index: 5;
+        bottom: 20px;
+        left: 5%;
+        border: 1px solid #fff9;
+        color: white;
+        background: #2228;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+      }
+      .arch .video-toggle[hidden] {
+        display: none;
+      }
+      .arch .split-image {
+        min-height: 480px;
+        height: 100%;
+        background: #c5c0b5 center/cover no-repeat;
+      }
+      .arch .split-copy {
+        padding: clamp(36px, 7vw, 100px);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .arch .story-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px 32px;
+        margin: 22px 0;
+      }
+      .arch .story-grid p {
+        border-top: 1px solid var(--line);
+        padding-top: 13px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .arch .stats {
+        border-top: 1px solid var(--line);
+        padding-top: 24px;
+      }
+      .arch .stat strong {
+        display: block;
+        font-size: 32px;
+        font-weight: 400;
+        line-height: 1.2;
+      }
+      .arch .stat small {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .arch #s05 {
+        background: var(--paper);
+      }
+      .arch .section-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        gap: 24px;
+        margin-bottom: 42px;
+      }
+      .arch .section-head h2 {
+        margin-bottom: 0;
+      }
+      .arch .project-card {
+        width: 100%;
+        display: block;
+        text-align: left;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        color: inherit;
+      }
+      .arch .project-photo {
+        overflow: hidden;
+        background: var(--stone);
+        aspect-ratio: 4/5;
+      }
+      .arch .project-photo img {
+        height: 100%;
+        transition: transform 0.65s ease;
+      }
+      .arch .project-card:hover img {
+        transform: scale(1.045);
+      }
+      .arch .project-card .project-meta {
+        border-bottom: 1px solid var(--line);
+        padding: 20px 0;
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .arch .project-meta h3 {
+        font-size: 25px;
+        margin: 5px 0;
+      }
+      .arch .micro {
+        font-size: 11px;
+        color: var(--muted);
+        letter-spacing: 0.13em;
+      }
+      .arch #s06 {
+        background: #eae6dc;
+      }
+      .arch .philosophy-image {
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 41.6667%;
+        background: center/cover no-repeat;
+      }
+      .arch #s06 .content {
+        padding: 75px 30px 75px 65px;
+      }
+      .arch .feature {
+        border-top: 1px solid var(--line);
+        padding-top: 20px;
+        margin-top: 10px;
+      }
+      .arch .feature h3 {
+        font-size: 21px;
+      }
+      .arch .feature p {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .arch #s07 {
+        background: var(--paper);
+      }
+      .arch .person {
+        display: grid;
+        grid-template-columns: 42% 1fr;
+        gap: 24px;
+        padding: 24px 0;
+        border-top: 1px solid var(--line);
+        height: 100%;
+      }
+      .arch .person img {
+        aspect-ratio: 4/5;
+        filter: grayscale(100%);
+        object-position: center 30%;
+        background: var(--stone);
+        transition: filter 0.3s;
+      }
+      .arch .person:hover img {
+        filter: grayscale(0);
+      }
+      .arch .person h3 {
+        font-size: 26px;
+        margin: 10px 0 4px;
+      }
+      .arch .person p {
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .arch #s08 {
+        background: #292c26;
+        color: #f6f4ed;
+      }
+      .arch #s08 .kicker,
+      .arch #s08 .micro {
+        color: #d1c3a7;
+      }
+      .arch .service-image {
+        position: absolute;
+        inset: 0 0 0 auto;
+        width: 41.6667%;
+        background: center/cover no-repeat;
+      }
+      .arch #s08 .content {
+        padding: 80px 52px 80px 12px;
+      }
+      .arch .service-list {
+        margin: 25px 0 35px;
+      }
+      .arch .service-list dt,
+      .arch .service-list dd {
+        border-top: 1px solid #ffffff30;
+        padding: 13px 12px;
+        margin: 0;
+        font-size: 14px;
+      }
+      .arch .service-list dt {
+        font-weight: 500;
+        color: #d9c9ad;
+      }
+      .arch .service-list dd {
+        color: #f0eee8;
+      }
+      .arch #s09 {
+        background: #efebe2;
+      }
+      .arch .panel {
+        height: 100%;
+        background: var(--paper);
+        padding: clamp(22px, 3vw, 40px);
+        border: 1px solid var(--line);
+      }
+      .arch .panel h2 {
+        font-size: clamp(26px, 3.2vw, 40px);
+      }
+      .arch .map-frame {
+        min-height: 360px;
+        margin: 24px 0 14px;
+        background: var(--stone);
+      }
+      .arch .map-frame iframe {
+        display: block;
+        width: 100%;
+        height: 360px;
+        border: 0;
+        filter: saturate(0.55);
+      }
+      .arch .form-label {
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+      .arch .form-control,
+      .arch .form-select {
+        border: 1px solid #bfb9ad;
+        border-radius: 0;
+        background: #fff;
+        color: var(--ink);
+        min-height: 46px;
+        font-size: 14px;
+      }
+      .arch .form-control:focus,
+      .arch .form-select:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 2px #78644833;
+      }
+      .arch textarea.form-control {
+        min-height: 94px;
+      }
+      .arch .form-check-input:checked {
+        background-color: var(--ink);
+        border-color: var(--ink);
+      }
+      .arch .form-note {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .arch .result {
+        padding: 20px;
+        background: var(--stone);
+        margin-top: 22px;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        font-size: 14px;
+      }
+      .arch #s10 .job {
+        padding: 40px;
+        border: 1px solid var(--line);
+        height: 100%;
+      }
+      .arch #s10 .job h3 {
+        font-size: 28px;
+      }
+      .arch #s11 {
+        background: #242621;
+        color: #f0ece3;
+        padding: 55px 0 28px;
+      }
+      .arch #s11 .nav-link {
+        color: #e3dfd4;
+        font-size: 13px;
+        padding: 7px 14px 7px 0;
+      }
+      .arch #s11 .footline {
+        border-top: 1px solid #ffffff30;
+        margin-top: 32px;
+        padding-top: 20px;
+        font-size: 12px;
+        color: #c6c4bb;
+      }
+      .arch .top-btn {
+        position: fixed;
+        bottom: 22px;
+        right: 22px;
+        z-index: 1010;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        border: 1px solid #f6f4ef;
+        background: var(--ink);
+        color: white;
+        display: grid;
+        place-items: center;
+        box-shadow: 0 6px 18px #0002;
+      }
+      .arch .top-btn[hidden] {
+        display: none;
+      }
+      .arch .modal-content {
+        border-radius: 0;
+        background: var(--paper);
+        color: var(--ink);
+      }
+      .arch .modal-header,
+      .arch .modal-footer {
+        border-color: var(--line);
+      }
+      .arch .modal-title {
+        font-size: 25px;
+      }
+      .arch .modal-image {
+        max-height: 380px;
+        object-fit: cover;
+      }
+      .arch .skip {
+        position: absolute;
+        top: -100px;
+        left: 10px;
+        background: white;
+        padding: 10px;
+        z-index: 2000;
+      }
+      .arch .skip:focus {
+        top: 10px;
+      }
+      @media (max-width: 991px) {
+        .arch #s02 .navbar-nav {
+          padding: 12px 0;
+        }
+        .arch #s02 .nav-link {
+          padding: 10px 0;
+        }
+        .arch .hero-inner {
+          padding: 50px 42px 80px;
+        }
+        .arch .section-head {
+          display: block;
+        }
+        .arch .section-head .lead-copy {
+          margin-top: 18px;
+        }
+        .arch .person {
+          gap: 16px;
+        }
+        .arch #s06 .content {
+          padding-left: 34px;
+        }
+        .arch #s08 .content {
+          padding-right: 25px;
+        }
+      }
+      @media (max-width: 767px) {
+        .arch #s03 .carousel-item {
+          min-height: 500px;
+          height: 76vh;
+          height: 76svh;
+        }
+        .arch .hero-inner {
+          padding: 35px 34px 80px;
+        }
+        .arch .hero-title {
+          font-size: clamp(42px, 10vw, 65px);
+        }
+        .arch .split-image {
+          min-height: 340px;
+        }
+        .arch .split-copy {
+          padding: 45px 24px;
+        }
+        .arch .story-grid {
+          gap: 14px;
+        }
+        .arch .philosophy-image,
+        .arch .service-image {
+          position: relative;
+          width: 100%;
+          height: 340px;
+        }
+        .arch #s06 .content,
+        .arch #s08 .content {
+          padding: 45px 12px;
+        }
+        .arch .project-photo {
+          aspect-ratio: 5/4;
+        }
+        .arch .person {
+          grid-template-columns: 37% 1fr;
+        }
+        .arch #s10 .job {
+          padding: 25px;
+        }
+        .arch .map-frame,
+        .arch .map-frame iframe {
+          min-height: 280px;
+          height: 280px;
+        }
+        .arch .top-btn {
+          bottom: 15px;
+          right: 15px;
+        }
+        .arch .service-list dt {
+          padding-bottom: 5px;
+        }
+        .arch .service-list dd {
+          border-top: 0;
+          padding-top: 0;
+        }
+        .arch #s01 {
+          letter-spacing: 0.05em;
+        }
+        .arch #s01 .social-label {
+          display: none;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .arch *,
+        .arch *:before,
+        .arch *:after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+        .arch .wow {
+          visibility: visible !important;
+          animation: none !important;
+        }
+        .arch .hero-video {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body class="arch">
+    <a class="skip" href="#s03">跳至主要內容</a>
+    <!-- s01 社群與品牌資訊 -->
+    <section id="s01">
+      <div class="container d-flex justify-content-between align-items-center">
+        <span>TAICHUNG · TAIWAN / DESIGN STUDIO</span
+        ><a href="#s09"
+          ><span class="social-label">LET'S TALK</span>　<i
+            class="fa-solid fa-arrow-up-right-from-square"
+            aria-hidden="true"
+          ></i
+          ><span class="visually-hidden">聯絡我們</span></a
+        >
+      </div>
+    </section>
+    <!-- s02 選單 navbar：保留 Bootstrap collapse -->
+    <section id="s02">
+      <nav class="navbar navbar-expand-xl navbar-light" aria-label="主要導覽">
+        <div class="container">
+          <a class="navbar-brand" href="#s03"
+            ><span class="mark" aria-hidden="true">S.</span
+            ><span class="brand-word"
+              >序境 SEQUENCE<small>ARCHITECTURE &amp; INTERIORS</small></span
+            ></a
+          >
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent"
+            aria-expanded="false"
+            aria-label="開啟導覽選單"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav ms-auto mb-2 mb-xl-0">
+              <li class="nav-item"><a class="nav-link" href="#s03">首頁</a></li>
+              <li class="nav-item">
+                <a class="nav-link" href="#s04">關於我們</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#s05">精選作品</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#s06">設計理念</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#s07">設計團隊</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#s08">服務流程</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#s09">預約諮詢</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#s10">加入我們</a>
+              </li>
+            </ul>
+            <a class="action ms-xl-3" href="#s09"
+              >開始專案
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i
+            ></a>
+          </div>
+        </div>
+      </nav>
+    </section>
+    <!-- registerModal：保留原本雙欄 Modal 架構，改作作品詳情 -->
+    <div
+      class="modal fade"
+      id="registerModal"
+      tabindex="-1"
+      aria-labelledby="registerModalLabel"
+      aria-hidden="true"
+    >
+      <div
+        class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable"
+      >
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title" id="registerModalLabel">作品概念</h2>
+            <button
+              class="btn-close"
+              type="button"
+              data-bs-dismiss="modal"
+              aria-label="關閉"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div class="row g-4">
+              <div class="col-md-6">
+                <img
+                  id="detailImage"
+                  class="modal-image"
+                  alt="作品示意"
+                  src="https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg?auto=compress&cs=tinysrgb&w=1920"
+                />
+              </div>
+              <div class="col-md-6">
+                <p class="kicker" id="detailType">DESIGN CONCEPT</p>
+                <h3 id="detailTitle">空間設計</h3>
+                <p id="detailText"></p>
+                <p class="form-note">概念案例與素材示意，非真實完工實績。</p>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn action ghost"
+              data-bs-dismiss="modal"
+            >
+              關閉</button
+            ><a class="action" id="detailBooking" href="#s09">預約類似專案 →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- loginModal：保留原本置中 Modal 架構，改作預約說明 -->
+    <div
+      class="modal fade"
+      id="loginModal"
+      tabindex="-1"
+      aria-labelledby="loginModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title" id="loginModalLabel">預約須知</h2>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="關閉"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <p>初次諮詢建議準備基地位置、空間尺寸、預算與期望完工時間。</p>
+            <p>
+              目前網站為展示版本，表單只產生本機預約摘要，不會傳送資料、保留時段或確認預約。
+            </p>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="action" data-bs-dismiss="modal">
+              了解
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- s03 Hero：保留三張 Bootstrap carousel 與 controls；影片先使用本地 4K，失敗再試來源網址 -->
+    <section id="s03" aria-label="建築設計首頁">
+      <div
+        id="carouselExampleIndicators"
+        class="carousel slide carousel-fade"
+        data-bs-interval="false"
+        data-bs-touch="true"
+      >
+        <div class="carousel-indicators">
+          <button
+            type="button"
+            data-bs-target="#carouselExampleIndicators"
+            data-bs-slide-to="0"
+            class="active"
+            aria-current="true"
+            aria-label="第 1 張"
+          ></button
+          ><button
+            type="button"
+            data-bs-target="#carouselExampleIndicators"
+            data-bs-slide-to="1"
+            aria-label="第 2 張"
+          ></button
+          ><button
+            type="button"
+            data-bs-target="#carouselExampleIndicators"
+            data-bs-slide-to="2"
+            aria-label="第 3 張"
+          ></button>
+        </div>
+        <div class="carousel-inner">
+          <div
+            class="carousel-item active"
+            style="
+              background-image: url(&quot;https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg?auto=compress&cs=tinysrgb&w=1920&quot;);
+            "
+          >
+            <video
+              id="heroVideo"
+              class="hero-video"
+              muted
+              loop
+              playsinline
+              preload="none"
+              poster="https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg?auto=compress&cs=tinysrgb&w=1920"
+              aria-hidden="true"
+            >
+              <source data-src="image/architecture-4k.mp4" type="video/mp4" />
+              <source
+                data-src="https://www.pexels.com/download/video/8146537/"
+                type="video/mp4"
+              />
+            </video>
+            <div class="carousel-caption">
+              <div
+                class="hero-inner wow animate__fadeInUp"
+                data-wow-duration="1s"
+              >
+                <p class="kicker">SEQUENCE STUDIO / 01</p>
+                <h1 class="hero-title" lang="en">
+                  Spaces for<br />the way we live.<span lang="zh-Hant"
+                    >讓空間，回到生活本身。</span
+                  >
+                </h1>
+                <p class="hero-desc">
+                  從建築到室內，以光、材質與尺度，構築值得長久生活的場所。
+                </p>
+                <a class="action light" href="#s05"
+                  >探索精選作品
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+          <div
+            class="carousel-item"
+            style="
+              background-image: url(&quot;https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=1920&quot;);
+            "
+          >
+            <div class="carousel-caption">
+              <div class="hero-inner" data-wow-duration="1s">
+                <p class="kicker">SEQUENCE STUDIO / 02</p>
+                <h2 class="hero-title" lang="en">
+                  Light makes<br />space.<span lang="zh-Hant"
+                    >光，讓空間有了表情。</span
+                  >
+                </h2>
+                <p class="hero-desc">
+                  以留白與自然材質，為日常創造安靜而有層次的體驗。
+                </p>
+                <a class="action light" href="#s09"
+                  >預約設計諮詢
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+          <div
+            class="carousel-item"
+            style="
+              background-image: url(&quot;https://images.pexels.com/photos/260931/pexels-photo-260931.jpeg?auto=compress&cs=tinysrgb&w=1920&quot;);
+            "
+          >
+            <div class="carousel-caption">
+              <div class="hero-inner" data-wow-duration="1s">
+                <p class="kicker">SEQUENCE STUDIO / 03</p>
+                <h2 class="hero-title" lang="en">
+                  Design with<br />intention.<span lang="zh-Hant"
+                    >每一寸，都有理由。</span
+                  >
+                </h2>
+                <p class="hero-desc">
+                  以人的需求為起點，將設計轉化為清晰、可實現的方案。
+                </p>
+                <a class="action light" href="#s09"
+                  >預約設計諮詢
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button
+          class="carousel-control-prev"
+          type="button"
+          data-bs-target="#carouselExampleIndicators"
+          data-bs-slide="prev"
+          aria-label="上一張"
+        >
+          <span
+            class="carousel-control-prev-icon"
+            aria-hidden="true"
+          ></span></button
+        ><button
+          class="carousel-control-next"
+          type="button"
+          data-bs-target="#carouselExampleIndicators"
+          data-bs-slide="next"
+          aria-label="下一張"
+        >
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+      <button
+        id="videoToggle"
+        class="video-toggle"
+        type="button"
+        aria-label="播放背景影片"
+        hidden
+      >
+        <i class="fa-solid fa-play" aria-hidden="true"></i>
+      </button>
+    </section>
+    <!-- s04 品牌歷程：原左 4 右 8，四欄數字 -->
+    <section id="s04" aria-labelledby="s04-title">
+      <div class="container-fluid px-0">
+        <div class="row g-0 align-items-stretch">
+          <div class="col-md-4">
+            <div
+              class="split-image"
+              role="img"
+              aria-label="建築空間示意"
+              style="
+                background-image: url(&quot;https://images.pexels.com/photos/1029604/pexels-photo-1029604.jpeg?auto=compress&cs=tinysrgb&w=1200&quot;);
+              "
+            ></div>
+          </div>
+          <div class="col-md-8 split-copy">
+            <div class="wow animate__fadeInUp" data-wow-duration=".8s">
+              <p class="kicker">01 / About the studio</p>
+              <h2 id="s04-title">設計不是填滿空間，<br />而是理解生活。</h2>
+              <p class="lead-copy">
+                序境是一個以人與場所為核心的空間設計品牌概念。從基地環境到一扇窗的尺度，我們探索形式、機能與日常之間的平衡。
+              </p>
+              <div class="story-grid">
+                <p>建築｜從環境、光線與人的行為建立空間秩序。</p>
+                <p>室內｜以生活習慣與材質細節塑造居住體驗。</p>
+                <p>景觀｜讓建築與自然建立持續的對話。</p>
+                <p>整合｜在預算、工法與設計理想之間取得平衡。</p>
+              </div>
+              <div class="row g-3 stats">
+                <div class="col-6 col-lg-3 stat">
+                  <strong class="counter" data-duration="1000">03</strong
+                  ><small>設計領域</small>
+                </div>
+                <div class="col-6 col-lg-3 stat">
+                  <strong class="counter" data-duration="1000">04</strong
+                  ><small>團隊角色</small>
+                </div>
+                <div class="col-6 col-lg-3 stat">
+                  <strong class="counter" data-duration="1000">05</strong
+                  ><small>服務階段</small>
+                </div>
+                <div class="col-6 col-lg-3 stat">
+                  <strong class="counter" data-duration="1000">01</strong
+                  ><small>共同設計信念</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- s05 精選作品：原三欄配置 -->
+    <section id="s05" class="pad" aria-labelledby="s05-title">
+      <div class="container">
+        <header class="section-head wow animate__fadeInUp">
+          <div>
+            <p class="kicker">02 / Selected works</p>
+            <h2 id="s05-title">空間的不同可能。</h2>
+          </div>
+          <p class="lead-copy">
+            三種設計方向，從住宅、室內到商業空間。<br />以下皆為概念案例與素材示意。
+          </p>
+        </header>
+        <div class="row g-4">
+          <div class="col-md-4 wow animate__fadeInUp" data-wow-delay="0.00s">
+            <button
+              type="button"
+              class="project-card"
+              data-bs-toggle="modal"
+              data-bs-target="#registerModal"
+              data-title="靜序住宅"
+              data-type="建築設計"
+              data-image="https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg?auto=compress&cs=tinysrgb&w=1200"
+              data-description="讓自然光與庭院成為日常的一部分。"
+            >
+              <div class="project-photo">
+                <img
+                  src="https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                  alt="建築設計概念示意"
+                  loading="lazy"
+                  width="1200"
+                  height="1500"
+                />
+              </div>
+              <div class="project-meta">
+                <div>
+                  <span class="micro">01 / RESIDENTIAL</span>
+                  <h3>靜序住宅</h3>
+                  <span class="micro">建築設計 · 概念展示</span>
+                </div>
+                <i
+                  class="fa-solid fa-arrow-up-right-from-square"
+                  aria-hidden="true"
+                ></i>
+              </div>
+            </button>
+          </div>
+          <div class="col-md-4 wow animate__fadeInUp" data-wow-delay="0.12s">
+            <button
+              type="button"
+              class="project-card"
+              data-bs-toggle="modal"
+              data-bs-target="#registerModal"
+              data-title="光隙之間"
+              data-type="室內設計"
+              data-image="https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=1200"
+              data-description="以木質、石材與柔和光線重新定義生活。"
+            >
+              <div class="project-photo">
+                <img
+                  src="https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                  alt="室內設計概念示意"
+                  loading="lazy"
+                  width="1200"
+                  height="1500"
+                />
+              </div>
+              <div class="project-meta">
+                <div>
+                  <span class="micro">02 / INTERIOR</span>
+                  <h3>光隙之間</h3>
+                  <span class="micro">室內設計 · 概念展示</span>
+                </div>
+                <i
+                  class="fa-solid fa-arrow-up-right-from-square"
+                  aria-hidden="true"
+                ></i>
+              </div>
+            </button>
+          </div>
+          <div class="col-md-4 wow animate__fadeInUp" data-wow-delay="0.24s">
+            <button
+              type="button"
+              class="project-card"
+              data-bs-toggle="modal"
+              data-bs-target="#registerModal"
+              data-title="城市留白"
+              data-type="商業空間"
+              data-image="https://images.pexels.com/photos/260931/pexels-photo-260931.jpeg?auto=compress&cs=tinysrgb&w=1200"
+              data-description="以清晰的動線與尺度建立公共交流的可能。"
+            >
+              <div class="project-photo">
+                <img
+                  src="https://images.pexels.com/photos/260931/pexels-photo-260931.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                  alt="商業空間概念示意"
+                  loading="lazy"
+                  width="1200"
+                  height="1500"
+                />
+              </div>
+              <div class="project-meta">
+                <div>
+                  <span class="micro">03 / COMMERCIAL</span>
+                  <h3>城市留白</h3>
+                  <span class="micro">商業空間 · 概念展示</span>
+                </div>
+                <i
+                  class="fa-solid fa-arrow-up-right-from-square"
+                  aria-hidden="true"
+                ></i>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- s06 設計理念：保留左圖右文與雙欄特色 -->
+    <section id="s06" class="position-relative" aria-labelledby="s06-title">
+      <div class="row g-0">
+        <div
+          class="col-md-5 philosophy-image"
+          role="img"
+          aria-label="自然光與材質示意"
+          style="
+            background-image: url(&quot;https://images.pexels.com/photos/1571458/pexels-photo-1571458.jpeg?auto=compress&cs=tinysrgb&w=1200&quot;);
+          "
+        ></div>
+      </div>
+      <div class="container">
+        <div class="row justify-content-end">
+          <div class="col-md-7 content wow animate__fadeInUp">
+            <p class="kicker">03 / Design philosophy</p>
+            <h2 id="s06-title">少一點形式，<br />多一點感受。</h2>
+            <p class="lead-copy">
+              我們以自然光、真實材料與清晰的結構，讓建築在時間裡保持耐看。每個決定都從使用者出發，讓設計不只存在於圖面，而能真正被生活。
+            </p>
+            <a class="action ghost" href="#s08">了解服務流程 →</a>
+            <div class="row mt-4">
+              <div class="col-md-6">
+                <article class="feature">
+                  <p class="micro">01 / MATERIAL</p>
+                  <h3>真實的材質</h3>
+                  <p>尊重材料原有的質地、觸感與時間痕跡。</p>
+                </article>
+              </div>
+              <div class="col-md-6">
+                <article class="feature">
+                  <p class="micro">02 / HUMAN SCALE</p>
+                  <h3>以人為尺度</h3>
+                  <p>從動線、光線、舒適度到使用需求，讓空間更自然。</p>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- s07 設計團隊：保留四位、兩欄 Grid -->
+    <section id="s07" class="pad" aria-labelledby="s07-title">
+      <div class="container">
+        <header class="section-head wow animate__fadeInUp">
+          <div>
+            <p class="kicker">04 / The people</p>
+            <h2 id="s07-title">不同視角，同一信念。</h2>
+          </div>
+          <p class="lead-copy">建築、室內、專案與景觀，四個互補的設計角色。</p>
+        </header>
+        <div class="row g-4">
+          <div class="col-md-6 wow animate__fadeInUp" data-wow-delay="0.00s">
+            <article class="person">
+              <img
+                src="https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=600"
+                alt="主創建築師示意人物"
+                loading="lazy"
+                width="600"
+                height="750"
+              />
+              <div>
+                <span class="micro">PRINCIPAL ARCHITECT</span>
+                <h3>林予安</h3>
+                <p>主創建築師</p>
+                <p>建築規劃・基地分析・空間整合</p>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 wow animate__fadeInUp" data-wow-delay="0.12s">
+            <article class="person">
+              <img
+                src="https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=600"
+                alt="室內設計師示意人物"
+                loading="lazy"
+                width="600"
+                height="750"
+              />
+              <div>
+                <span class="micro">INTERIOR DESIGNER</span>
+                <h3>陳沐禾</h3>
+                <p>室內設計師</p>
+                <p>住宅設計・材質選擇・光環境</p>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 wow animate__fadeInUp" data-wow-delay="0.00s">
+            <article class="person">
+              <img
+                src="https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=600"
+                alt="專案設計師示意人物"
+                loading="lazy"
+                width="600"
+                height="750"
+              />
+              <div>
+                <span class="micro">PROJECT DESIGNER</span>
+                <h3>許承宇</h3>
+                <p>專案設計師</p>
+                <p>設計深化・工程協調・細部整合</p>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 wow animate__fadeInUp" data-wow-delay="0.12s">
+            <article class="person">
+              <img
+                src="https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=600"
+                alt="景觀設計師示意人物"
+                loading="lazy"
+                width="600"
+                height="750"
+              />
+              <div>
+                <span class="micro">LANDSCAPE DESIGNER</span>
+                <h3>周若晴</h3>
+                <p>景觀設計師</p>
+                <p>景觀規劃・植栽配置・永續設計</p>
+              </div>
+            </article>
+          </div>
+        </div>
+        <p class="form-note mt-4">
+          人名、職稱配置與人物照片均為展示示意，非實際人員或資格聲明。
+        </p>
+      </div>
+    </section>
+    <!-- s08 服務方案：原左介紹、右側形象圖、定義清單 -->
+    <section id="s08" class="position-relative" aria-labelledby="s08-title">
+      <div
+        class="service-image"
+        role="img"
+        aria-label="室內設計示意"
+        style="
+          background-image: url(&quot;https://images.pexels.com/photos/1643383/pexels-photo-1643383.jpeg?auto=compress&cs=tinysrgb&w=1200&quot;);
+        "
+      ></div>
+      <div class="container">
+        <div class="row">
+          <div class="col-md-7 content wow animate__fadeInUp">
+            <p class="kicker">05 / Our process</p>
+            <h2 id="s08-title">從第一筆草圖，<br />到日常的每一天。</h2>
+            <p>以清楚的階段、透明的溝通與專業整合，讓每個設計決定有跡可循。</p>
+            <dl class="row service-list">
+              <dt class="col-sm-4">01 / 初步諮詢</dt>
+              <dd class="col-sm-8">理解需求、基地、預算與時程。</dd>
+              <dt class="col-sm-4">02 / 概念規劃</dt>
+              <dd class="col-sm-8">提出空間配置、設計方向與材料概念。</dd>
+              <dt class="col-sm-4">03 / 設計深化</dt>
+              <dd class="col-sm-8">討論平立面、細部與預算調整。</dd>
+              <dt class="col-sm-4">04 / 工程協調</dt>
+              <dd class="col-sm-8">依委託範圍進行工法與施工介面溝通。</dd>
+              <dt class="col-sm-4">05 / 完工交付</dt>
+              <dd class="col-sm-8">確認交付內容與後續維護建議。</dd>
+            </dl>
+            <a class="action light" href="#s09">預約第一次對話 →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- s09 地圖與預約：原左右各 col-md-6 -->
+    <section id="s09" class="pad" aria-labelledby="s09-title">
+      <div class="container">
+        <div class="row g-4 align-items-stretch">
+          <div class="col-md-6 wow animate__fadeIn">
+            <div class="panel">
+              <p class="kicker">06 / Find us</p>
+              <h2>讓我們在台中相遇。</h2>
+              <p class="lead-copy">
+                地圖暫以臺中國家歌劇院周邊作為區域示意，並非事務所地址。
+              </p>
+              <div class="map-frame">
+                <iframe
+                  src="https://www.google.com/maps?q=National+Taichung+Theater,Taiwan&amp;output=embed"
+                  title="臺中國家歌劇院周邊示意地圖"
+                  loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <a
+                class="action ghost"
+                href="https://www.google.com/maps/search/?api=1&amp;query=National+Taichung+Theater+Taiwan"
+                target="_blank"
+                rel="noopener noreferrer"
+                >開啟示意地圖 ↗</a
+              >
+            </div>
+          </div>
+          <div class="col-md-6 wow animate__fadeInUp">
+            <div class="panel">
+              <p class="kicker">07 / Appointment</p>
+              <h2 id="s09-title">開始你的空間計畫。</h2>
+              <p class="lead-copy">分享需求，先整理一份初步諮詢摘要。</p>
+              <form id="bookingForm" aria-label="設計諮詢預約表單">
+                <div class="row g-3">
+                  <div class="col-sm-6">
+                    <label for="s09-username" class="form-label">姓名 *</label
+                    ><input
+                      id="s09-username"
+                      name="姓名"
+                      class="form-control"
+                      autocomplete="name"
+                      maxlength="60"
+                      required
+                    />
+                  </div>
+                  <div class="col-sm-6">
+                    <label for="s09-num" class="form-label">諮詢人數 *</label
+                    ><input
+                      id="s09-num"
+                      name="人數"
+                      type="number"
+                      min="1"
+                      max="10"
+                      value="1"
+                      class="form-control"
+                      required
+                    />
+                  </div>
+                  <div class="col-sm-6">
+                    <label for="s09-email" class="form-label">Email *</label
+                    ><input
+                      id="s09-email"
+                      name="Email"
+                      type="email"
+                      autocomplete="email"
+                      class="form-control"
+                      maxlength="120"
+                      required
+                    />
+                  </div>
+                  <div class="col-sm-6">
+                    <label for="s09-phone" class="form-label"
+                      >聯絡電話（選填）</label
+                    ><input
+                      id="s09-phone"
+                      name="電話"
+                      type="tel"
+                      autocomplete="tel"
+                      class="form-control"
+                      maxlength="25"
+                    />
+                  </div>
+                  <div class="col-sm-6">
+                    <label for="s09-course" class="form-label">設計類型 *</label
+                    ><select
+                      id="s09-course"
+                      name="設計類型"
+                      class="form-select"
+                      required
+                    >
+                      <option value="">請選擇</option>
+                      <option>建築設計</option>
+                      <option>室內設計</option>
+                      <option>商業空間</option>
+                      <option>景觀設計</option>
+                      <option>其他合作</option>
+                    </select>
+                  </div>
+                  <div class="col-sm-6">
+                    <label for="s09-city" class="form-label">基地縣市 *</label
+                    ><select
+                      id="s09-city"
+                      name="縣市"
+                      class="form-select"
+                      required
+                    >
+                      <option value="">請選擇</option>
+                      <option>臺北市</option>
+                      <option>新北市</option>
+                      <option>基隆市</option>
+                      <option>桃園市</option>
+                      <option>新竹市</option>
+                      <option>新竹縣</option>
+                      <option>苗栗縣</option>
+                      <option>臺中市</option>
+                      <option>彰化縣</option>
+                      <option>南投縣</option>
+                      <option>雲林縣</option>
+                      <option>嘉義市</option>
+                      <option>嘉義縣</option>
+                      <option>臺南市</option>
+                      <option>高雄市</option>
+                      <option>屏東縣</option>
+                      <option>宜蘭縣</option>
+                      <option>花蓮縣</option>
+                      <option>臺東縣</option>
+                      <option>澎湖縣</option>
+                      <option>金門縣</option>
+                      <option>連江縣</option>
+                    </select>
+                  </div>
+                  <div class="col-sm-6">
+                    <label for="s09-date" class="form-label">期望日期 *</label
+                    ><input
+                      id="s09-date"
+                      name="期望日期"
+                      type="date"
+                      class="form-control"
+                      required
+                    />
+                  </div>
+                  <div class="col-sm-6">
+                    <label for="s09-time" class="form-label">期望時段 *</label
+                    ><select
+                      id="s09-time"
+                      name="期望時段"
+                      class="form-select"
+                      required
+                    >
+                      <option value="">請選擇</option>
+                      <option>10:00–11:00</option>
+                      <option>11:00–12:00</option>
+                      <option>14:00–15:00</option>
+                      <option>15:00–16:00</option>
+                      <option>16:00–17:00</option>
+                    </select>
+                  </div>
+                  <div class="col-12">
+                    <label for="s09-budget" class="form-label"
+                      >預算範圍（選填）</label
+                    ><select id="s09-budget" name="預算" class="form-select">
+                      <option value="">尚未確定</option>
+                      <option>100 萬以下</option>
+                      <option>100–300 萬</option>
+                      <option>300–500 萬</option>
+                      <option>500 萬以上</option>
+                    </select>
+                  </div>
+                  <div class="col-12">
+                    <label for="s09-message" class="form-label"
+                      >其他需求（選填）</label
+                    ><textarea
+                      id="s09-message"
+                      name="需求"
+                      class="form-control"
+                      rows="3"
+                      maxlength="1000"
+                      placeholder="例如空間坪數、風格、期望完工日期"
+                    ></textarea>
+                  </div>
+                  <div class="col-12">
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        id="agreeSwitch"
+                        required
+                      /><label
+                        class="form-check-label form-note"
+                        for="agreeSwitch"
+                        >我了解這是前端預約示範，資料不會送出。</label
+                      >
+                    </div>
+                    <button
+                      type="button"
+                      class="btn btn-link p-0 form-note"
+                      data-bs-toggle="modal"
+                      data-bs-target="#loginModal"
+                    >
+                      閱讀預約須知
+                    </button>
+                  </div>
+                  <div class="col-12 d-flex flex-wrap gap-2">
+                    <button class="action ghost" type="reset">清除</button
+                    ><button class="action" type="submit" id="submitBtn">
+                      產生預約摘要 →
+                    </button>
+                  </div>
+                </div>
+                <p class="form-note mt-3">
+                  * 必填。時段僅為期望時段，非即時可預約名額。
+                </p>
+              </form>
+              <div
+                id="bookingResult"
+                class="result"
+                role="status"
+                tabindex="-1"
+                hidden
+              ></div>
+              <button
+                id="downloadSummary"
+                class="action ghost mt-3"
+                type="button"
+                hidden
+              >
+                下載摘要
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- s10 招募：保留原雙欄配置，不虛構真實職缺 -->
+    <section id="s10" class="pad" aria-labelledby="s10-title">
+      <div class="container">
+        <header class="section-head wow animate__fadeInUp">
+          <div>
+            <p class="kicker">08 / Careers</p>
+            <h2 id="s10-title">一起創造更好的場所。</h2>
+          </div>
+          <p class="lead-copy">合作與招募方向示意，非目前開放職缺。</p>
+        </header>
+        <div class="row g-4">
+          <article class="col-md-6 wow animate__fadeInUp">
+            <div class="job">
+              <p class="micro">ARCHITECTURAL DESIGN</p>
+              <h3>建築設計合作</h3>
+              <p>基地分析、概念設計、圖面與模型整合。</p>
+              <a class="action ghost" data-service="其他合作" href="#s09"
+                >洽詢合作 →</a
+              >
+            </div>
+          </article>
+          <article class="col-md-6 wow animate__fadeInUp" data-wow-delay=".12s">
+            <div class="job">
+              <p class="micro">INTERIOR &amp; SPATIAL DESIGN</p>
+              <h3>室內空間合作</h3>
+              <p>空間規劃、材質搭配、設計深化與協調。</p>
+              <a class="action ghost" data-service="其他合作" href="#s09"
+                >洽詢合作 →</a
+              >
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- s11 Footer：與 navbar 相同錨點 -->
+    <section id="s11" aria-label="網站頁尾">
+      <footer class="container">
+        <div class="row g-4">
+          <div class="col-md-5">
+            <a class="navbar-brand text-light" href="#s03"
+              ><span class="mark" aria-hidden="true">S.</span
+              ><span class="brand-word"
+                >序境 SEQUENCE<small>ARCHITECTURE &amp; INTERIORS</small></span
+              ></a
+            >
+            <p class="mt-3">讓空間，回到生活本身。</p>
+          </div>
+          <div class="col-md-7">
+            <p class="micro text-light">EXPLORE / 網站導覽</p>
+            <nav aria-label="頁尾導覽">
+              <ul class="nav">
+                <li class="nav-item">
+                  <a class="nav-link" href="#s03">首頁</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="#s04">關於我們</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="#s05">精選作品</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="#s06">設計理念</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="#s07">設計團隊</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="#s08">服務流程</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="#s09">預約諮詢</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="#s10">加入我們</a>
+                </li>
+              </ul>
+            </nav>
+          </div>
+        </div>
+        <div class="footline d-flex flex-wrap justify-content-between gap-3">
+          <span
+            >© <span id="copyrightYear">2026</span> SEQUENCE STUDIO. All rights
+            reserved.</span
+          ><span
+            >概念網站・影像素材：<a
+              href="https://www.pexels.com/license/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Pexels</a
+            >
+            /
+            <a
+              href="https://www.pexels.com/video/exterior-of-a-modern-building-8146537/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >影片來源</a
+            ></span
+          >
+        </div>
+      </footer>
+    </section>
+    <button
+      class="top-btn"
+      id="topButton"
+      type="button"
+      aria-label="回到頁面頂端"
+      hidden
+    >
+      <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+    </button>
+
+    <script src="JS/jquery-4.0.0.js"></script>
+    <script src="JS/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/counterup2@2.0.2/dist/index.js"></script>
+    <script src="js/sweetalert2@11.js"></script>
+    <script src="JS/wow.min.js"></script>
+    <script>
+      // 原套件引入路徑保持不變。WOW + Animate.css 統一管理進場動畫。
+      (() => {
+        "use strict";
+        const $id = (id) => document.getElementById(id);
+        const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+        if (!motion.matches && typeof WOW === "function") {
+          new WOW({
+            animateClass: "animate__animated",
+            offset: 70,
+            mobile: true,
+            live: false,
+          }).init();
+        } else {
+          document
+            .querySelectorAll(".wow")
+            .forEach((el) => (el.style.visibility = "visible"));
+        }
+        // 保留 CounterUp：數字為本頁可核對的分類數，而非虛構業績。
+        const counter =
+          window.counterUp && (window.counterUp.default || window.counterUp);
+        if (
+          typeof counter === "function" &&
+          "IntersectionObserver" in window &&
+          !motion.matches
+        ) {
+          const observer = new IntersectionObserver(
+            (entries) =>
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  counter(entry.target, {
+                    duration: Number(entry.target.dataset.duration) || 1000,
+                    delay: 16,
+                  });
+                  observer.unobserve(entry.target);
+                }
+              }),
+            { threshold: 0.5 },
+          );
+          document
+            .querySelectorAll("#s04 .counter")
+            .forEach((el) => observer.observe(el));
+        }
+        // Hero：先本機 4K，再試 Pexels 下載網址；失敗保持靜態背景。
+        const video = $id("heroVideo"),
+          videoToggle = $id("videoToggle");
+        let wantsVideo =
+          !motion.matches &&
+          !(navigator.connection && navigator.connection.saveData);
+        let videoLoaded = false,
+          heroVisible = true,
+          videoFailed = false;
+        function prepareVideo() {
+          if (videoLoaded) return;
+          videoLoaded = true;
+          video.querySelectorAll("source").forEach((source) => {
+            source.src = source.dataset.src;
+          });
+          video.load();
+        }
+        function updateVideoButton() {
+          videoToggle.setAttribute(
+            "aria-label",
+            video.paused ? "播放背景影片" : "暫停背景影片",
+          );
+          videoToggle.innerHTML = video.paused
+            ? '<i class="fa-solid fa-play" aria-hidden="true"></i>'
+            : '<i class="fa-solid fa-pause" aria-hidden="true"></i>';
+        }
+        function syncVideo() {
+          const active = video
+            .closest(".carousel-item")
+            .classList.contains("active");
+          videoToggle.hidden = !active || motion.matches || videoFailed;
+          if (
+            wantsVideo &&
+            active &&
+            heroVisible &&
+            !document.hidden &&
+            !motion.matches &&
+            !videoFailed
+          ) {
+            prepareVideo();
+            video.play().catch(() => updateVideoButton());
+          } else video.pause();
+          updateVideoButton();
+        }
+        video.muted = true;
+        video.addEventListener("play", updateVideoButton);
+        video.addEventListener("pause", updateVideoButton);
+        const lastSource = video.querySelector("source:last-child");
+        lastSource.addEventListener("error", () => {
+          videoFailed = true;
+          video.hidden = true;
+          videoToggle.hidden = true;
+        });
+        video.addEventListener("error", () => {
+          videoFailed = true;
+          video.hidden = true;
+          videoToggle.hidden = true;
+        });
+        videoToggle.addEventListener("click", () => {
+          wantsVideo = video.paused;
+          syncVideo();
+        });
+        const carousel = $id("carouselExampleIndicators");
+        carousel.addEventListener("slide.bs.carousel", (e) => {
+          video.pause();
+          const item = e.relatedTarget;
+          if (!motion.matches && item) {
+            const content = item.querySelector(".hero-inner");
+            content.classList.remove("animate__animated", "animate__fadeInUp");
+          }
+        });
+        carousel.addEventListener("slid.bs.carousel", (e) => {
+          if (!motion.matches && e.relatedTarget) {
+            const content = e.relatedTarget.querySelector(".hero-inner");
+            content.classList.add("animate__animated", "animate__fadeInUp");
+          }
+          syncVideo();
+        });
+        if ("IntersectionObserver" in window)
+          new IntersectionObserver(
+            (entries) => {
+              heroVisible = entries[0].isIntersecting;
+              syncVideo();
+            },
+            { threshold: 0.1 },
+          ).observe($id("s03"));
+        document.addEventListener("visibilitychange", syncVideo);
+        if (motion.addEventListener)
+          motion.addEventListener("change", () => {
+            wantsVideo = !motion.matches;
+            syncVideo();
+          });
+        syncVideo();
+        // 作品 Modal：使用 textContent，避免把使用者輸入當 HTML。
+        const projectModal = $id("registerModal");
+        let selectedService = "";
+        projectModal.addEventListener("show.bs.modal", (e) => {
+          const trigger = e.relatedTarget;
+          if (!trigger) return;
+          const d = trigger.dataset;
+          $id("registerModalLabel").textContent = d.title;
+          $id("detailTitle").textContent = d.title;
+          $id("detailType").textContent = d.type;
+          $id("detailText").textContent = d.description;
+          $id("detailImage").src = d.image;
+          $id("detailImage").alt = d.type + "概念示意";
+          selectedService = d.type;
+        });
+        $id("detailBooking").addEventListener("click", (e) => {
+          e.preventDefault();
+          $id("s09-course").value = selectedService;
+          if (window.bootstrap) {
+            projectModal.addEventListener(
+              "hidden.bs.modal",
+              () => {
+                location.hash = "s09";
+                $id("s09-username").focus({ preventScroll: true });
+              },
+              { once: true },
+            );
+            bootstrap.Modal.getOrCreateInstance(projectModal).hide();
+          } else location.hash = "s09";
+        });
+        document.querySelectorAll("[data-service]").forEach((a) =>
+          a.addEventListener("click", () => {
+            $id("s09-course").value = a.dataset.service;
+          }),
+        );
+        // 保留原 JS/CityCountyData.json 路徑；失敗時使用內建完整縣市清單。
+        if (window.jQuery)
+          jQuery.ajax({
+            type: "GET",
+            url: "JS/CityCountyData.json",
+            dataType: "json",
+            success(data) {
+              if (!Array.isArray(data)) return;
+              const cities = [
+                ...new Set(
+                  data
+                    .map((item) => item.CityName)
+                    .filter((v) => typeof v === "string" && v.trim()),
+                ),
+              ];
+              if (cities.length < 22) return;
+              const sel = $id("s09-city"),
+                current = sel.value;
+              sel.replaceChildren(
+                new Option("請選擇", ""),
+                ...cities.map((city) => new Option(city, city)),
+              );
+              sel.value = current;
+            },
+            error() {
+              console.info("使用內建縣市清單。");
+            },
+          });
+        // 預約前端示範：原生驗證、日期限制、確認摘要與下載；不儲存個資或送出網路請求。
+        const form = $id("bookingForm"),
+          date = $id("s09-date"),
+          result = $id("bookingResult"),
+          download = $id("downloadSummary");
+        let summary = "";
+        function todayLocal() {
+          const d = new Date();
+          return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+        }
+        date.min = todayLocal();
+        date.addEventListener("focus", () => (date.min = todayLocal()));
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          date.min = todayLocal();
+          if (!form.reportValidity()) return;
+          const data = new FormData(form);
+          summary =
+            "序境 SEQUENCE｜預約需求摘要（未送出）\n\n" +
+            Array.from(data.entries())
+              .map(
+                ([key, value]) =>
+                  key + "：" + (String(value).trim() || "未填寫"),
+              )
+              .join("\n") +
+            "\n\n此摘要尚未提交，並非預約確認。";
+          result.textContent = summary;
+          result.hidden = false;
+          download.hidden = false;
+          result.focus();
+        });
+        form.addEventListener("input", () => {
+          if (summary) {
+            summary = "";
+            result.hidden = true;
+            download.hidden = true;
+            result.textContent = "";
+          }
+        });
+        form.addEventListener("reset", () => {
+          summary = "";
+          result.textContent = "";
+          result.hidden = true;
+          download.hidden = true;
+        });
+        download.addEventListener("click", () => {
+          if (!summary) return;
+          const url = URL.createObjectURL(
+            new Blob(["\uFEFF", summary], { type: "text/plain;charset=utf-8" }),
+          );
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "sequence-booking-summary.txt";
+          document.body.append(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        });
+        // 行動版選單、導覽 active 狀態、回頂。
+        const menu = $id("navbarSupportedContent");
+        menu.querySelectorAll('a[href^="#"]').forEach((a) =>
+          a.addEventListener("click", () => {
+            if (window.bootstrap && menu.classList.contains("show"))
+              bootstrap.Collapse.getOrCreateInstance(menu, {
+                toggle: false,
+              }).hide();
+          }),
+        );
+        const top = $id("topButton");
+        function updateTop() {
+          top.hidden = window.scrollY < 400;
+        }
+        window.addEventListener("scroll", updateTop, { passive: true });
+        updateTop();
+        top.addEventListener("click", () =>
+          window.scrollTo({
+            top: 0,
+            behavior: motion.matches ? "auto" : "smooth",
+          }),
+        );
+        if ("IntersectionObserver" in window) {
+          const links = Array.from(menu.querySelectorAll(".nav-link"));
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                links.forEach((a) => {
+                  const active =
+                    a.getAttribute("href") === "#" + entry.target.id;
+                  a.classList.toggle("active", active);
+                  if (active) a.setAttribute("aria-current", "location");
+                  else a.removeAttribute("aria-current");
+                });
+              });
+            },
+            { rootMargin: "-20% 0px -55% 0px" },
+          );
+          links.forEach((a) => {
+            const section = document.querySelector(a.getAttribute("href"));
+            if (section) observer.observe(section);
+          });
+        }
+        $id("copyrightYear").textContent = new Date().getFullYear();
+      })();
+    </script>
+  </body>
+</html>
