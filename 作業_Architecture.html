@@ -493,6 +493,41 @@
       .arch .service-list dd {
         color: #f0eee8;
       }
+      .arch #faq {
+        background: var(--paper);
+      }
+      .arch #faq .faq-list {
+        max-width: 920px;
+        margin-inline: auto;
+      }
+      .arch #faq .accordion-item {
+        color: var(--ink);
+        background: transparent;
+        border: 0;
+        border-top: 1px solid var(--line);
+      }
+      .arch #faq .accordion-item:last-child {
+        border-bottom: 1px solid var(--line);
+      }
+      .arch #faq .accordion-header {
+        margin: 0;
+      }
+      .arch #faq .accordion-button {
+        padding: 22px 4px;
+        color: var(--ink);
+        background: transparent;
+        box-shadow: none;
+        font: inherit;
+        font-size: clamp(16px, 1.7vw, 20px);
+      }
+      .arch #faq .accordion-button:not(.collapsed) {
+        color: var(--accent);
+      }
+      .arch #faq .accordion-body {
+        padding: 0 4px 24px;
+        color: var(--muted);
+        line-height: 1.9;
+      }
       .arch #s09 {
         background: #efebe2;
       }
@@ -1355,6 +1390,99 @@
               <dd class="col-sm-8">確認交付內容與後續維護建議。</dd>
             </dl>
             <a class="action light" href="#s09">預約第一次對話 →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="faq" class="pad" aria-labelledby="faq-title">
+      <div class="container">
+        <header class="section-head wow animate__fadeInUp">
+          <div>
+            <p class="kicker">FAQ / 常見問題</p>
+            <h2 id="faq-title">開始設計前，先了解這些。</h2>
+          </div>
+          <p class="lead-copy">
+            關於設計流程、預算評估與服務區域的說明。
+          </p>
+        </header>
+        <div class="accordion faq-list" id="faqAccordion">
+          <div class="accordion-item wow animate__fadeInUp" data-wow-delay="0s">
+            <h3 class="accordion-header" id="faq-heading-process">
+              <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#faq-answer-process"
+                aria-expanded="false"
+                aria-controls="faq-answer-process"
+              >
+                設計流程有哪些階段？
+              </button>
+            </h3>
+            <div
+              id="faq-answer-process"
+              class="accordion-collapse collapse"
+              aria-labelledby="faq-heading-process"
+              data-bs-parent="#faqAccordion"
+            >
+              <div class="accordion-body">
+                頁面所示流程包含初步諮詢、概念規劃、設計深化、工程協調與完工交付；實際委託內容會依雙方確認的服務範圍而定。
+              </div>
+            </div>
+          </div>
+          <div
+            class="accordion-item wow animate__fadeInUp"
+            data-wow-delay="0.12s"
+          >
+            <h3 class="accordion-header" id="faq-heading-budget">
+              <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#faq-answer-budget"
+                aria-expanded="false"
+                aria-controls="faq-answer-budget"
+              >
+                設計預算如何評估？
+              </button>
+            </h3>
+            <div
+              id="faq-answer-budget"
+              class="accordion-collapse collapse"
+              aria-labelledby="faq-heading-budget"
+              data-bs-parent="#faqAccordion"
+            >
+              <div class="accordion-body">
+                預算通常需依空間規模、設計範圍、材料需求與基地條件討論。本網站目前為概念展示，未提供實際報價；表單資料也不會送出。
+              </div>
+            </div>
+          </div>
+          <div
+            class="accordion-item wow animate__fadeInUp"
+            data-wow-delay="0.24s"
+          >
+            <h3 class="accordion-header" id="faq-heading-area">
+              <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#faq-answer-area"
+                aria-expanded="false"
+                aria-controls="faq-answer-area"
+              >
+                目前服務哪些地區？
+              </button>
+            </h3>
+            <div
+              id="faq-answer-area"
+              class="accordion-collapse collapse"
+              aria-labelledby="faq-heading-area"
+              data-bs-parent="#faqAccordion"
+            >
+              <div class="accordion-body">
+                地圖僅以臺中國家歌劇院周邊作為位置示意，並非事務所地址；本概念展示頁尚未設定實際服務區域。
+              </div>
+            </div>
           </div>
         </div>
       </div>
